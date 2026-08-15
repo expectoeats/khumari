@@ -34,7 +34,7 @@ export default function PageHero({ title, image, className }: PageHeroProps) {
       {/* Bottom fade — uses CSS var to blend into current theme bg */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28" />
 
-      <h1 className="relative z-10 font-sans text-4xl tracking-wide text-white drop-shadow-lg md:text-5xl lg:text-6xl">
+      <h1 className="relative z-10 font-serif text-4xl tracking-wide text-white drop-shadow-lg md:text-5xl lg:text-6xl">
         {title}
       </h1>
     </section>

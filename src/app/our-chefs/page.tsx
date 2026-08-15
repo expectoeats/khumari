@@ -49,7 +49,7 @@ export default function OurChefsPage() {
       <section className="section-padding">
         <div className="container-custom mb-16 text-center">
           <p className="mb-2 text-[10px] tracking-[0.32em] text-accent/90 uppercase font-medium">Our Chefs</p>
-          <h2 className="font-sans text-3xl md:text-4xl text-foreground">Meet Our Professional Chefs</h2>
+          <h2 className="font-serif text-3xl md:text-4xl text-foreground">Meet Our Professional Chefs</h2>
         </div>
         <div className="container-custom space-y-20">
           {chefs.map((chef) => (
@@ -61,7 +61,7 @@ export default function OurChefsPage() {
                 <Image src={chef.image} alt={chef.name} fill className="object-cover" />
               </div>
               <div className={chef.reverse ? "lg:[direction:ltr]" : ""}>
-                <h3 className="font-sans text-3xl text-foreground">{chef.name}</h3>
+                <h3 className="font-serif text-3xl text-foreground">{chef.name}</h3>
                 <p className="mt-1.5 text-sm text-accent">{chef.title}</p>
                 <p className="mt-6 text-sm leading-relaxed text-muted">{chef.description}</p>
                 <div className="mt-6 flex flex-col gap-2.5 text-sm text-muted">

@@ -44,7 +44,7 @@ export default function FAQPage() {
       <section className="section-padding">
         <div className="container-custom mx-auto max-w-3xl">
           <div className="mb-12 text-center">
-            <h2 className="font-sans text-3xl text-foreground md:text-4xl">
+            <h2 className="font-serif text-3xl text-foreground md:text-4xl">
               Frequently Asked Questions
             </h2>
           </div>
@@ -56,7 +56,7 @@ export default function FAQPage() {
               >
                 <span
                   className={cn(
-                    "font-sans text-lg transition-colors",
+                    "font-serif text-lg transition-colors",
                     open === i ? "text-accent" : "text-foreground/90"
                   )}
                 >

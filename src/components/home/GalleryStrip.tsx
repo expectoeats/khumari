@@ -71,7 +71,7 @@ export default function GalleryStrip() {
                 : "translate-y-4 opacity-0"
             )}
           >
-            <p className="font-sans text-2xl text-accent leading-tight md:text-3xl">
+            <p className="font-serif text-2xl text-accent leading-tight md:text-3xl">
               {img.label}
             </p>
             <p className="mt-1 text-xs text-white/70 tracking-wide">{img.sub}</p>

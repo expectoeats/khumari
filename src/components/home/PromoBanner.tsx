@@ -49,10 +49,8 @@ export default function PromoBanner() {
       <div className="relative z-10 container-custom flex w-full flex-col items-start justify-between gap-6 px-4 md:flex-row md:items-center md:px-8">
         <FadeIn direction="left">
           <div className="text-[#e5cfbd]">
-            <h2 className=" font-semibold  text-2xl md:text-4xl">
-              Get A Flat 10% Off
-              <br />
-              On Your Food
+            <h2 className="font-serif text-[45px] md:text-4xl">
+              Get A Flat 10% Off On Your Food
             </h2>
             <p className="mt-2 text-sm ">
               Visit Khumari Terrace Bar &amp; Lounge and enjoy exclusive savings.

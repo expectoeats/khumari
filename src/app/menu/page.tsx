@@ -24,7 +24,7 @@ export default function MenuPage() {
           </div>
           <div>
             <p className="mb-2 text-[10px] tracking-[0.32em] text-accent/90 uppercase font-medium">This Week Special</p>
-            <h2 className="font-sans text-3xl text-foreground md:text-4xl">Grilled Chicken Sizzler With Spices</h2>
+            <h2 className="font-serif text-3xl text-foreground md:text-4xl">Grilled Chicken Sizzler With Spices</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               Our signature sizzler — tender grilled chicken served on a hot plate
               with fresh vegetables, aromatic spices, and a side of rice. A guest
@@ -40,7 +40,7 @@ export default function MenuPage() {
       {/* We Recommend */}
       <section className="bg-surface section-padding">
         <div className="container-custom">
-          <h2 className="mb-12 text-center font-sans text-3xl text-foreground md:text-4xl">We Recommend</h2>
+          <h2 className="mb-12 text-center font-serif text-3xl text-foreground md:text-4xl">We Recommend</h2>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {RECOMMENDED_ITEMS.map((item) => (
               <div key={item.name}>
@@ -68,11 +68,11 @@ export default function MenuPage() {
       {/* Categories */}
       <section className="section-padding">
         <div className="container-custom">
-          <h2 className="mb-12 text-center font-sans text-3xl text-foreground md:text-4xl">Other Exciting Menu</h2>
+          <h2 className="mb-12 text-center font-serif text-3xl text-foreground md:text-4xl">Other Exciting Menu</h2>
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {Object.entries(MENU_CATEGORIES).map(([key, category]) => (
               <div key={key} id={key === "mainCourse" ? "main-course" : key}>
-                <h3 className="mb-6 text-[10px] font-semibold tracking-[0.32em] text-accent/90 uppercase">
+                <h3 className="menu-category-label mb-6">
                   {category.title}
                 </h3>
                 {category.items.map((item) => (

@@ -89,7 +89,7 @@ export default function HeroSection() {
           Welcome to {SITE.name} Restaurant
         </p>
         <h1
-          className="font-sans text-3xl leading-[1.12] text-white drop-shadow-lg md:text-6xl lg:text-[6rem]"
+          className="font-serif text-3xl leading-[1.12] text-white drop-shadow-lg md:text-6xl lg:text-[6rem]"
           style={textStyle(250)}
         >
           We serve the good

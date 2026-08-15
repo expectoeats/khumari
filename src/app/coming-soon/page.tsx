@@ -47,14 +47,14 @@ export default function ComingSoonPage() {
         <div className="mb-10 grid grid-cols-4 gap-4 md:gap-8">
           {units.map((unit) => (
             <div key={unit.label}>
-              <p className="font-sans text-4xl text-accent md:text-6xl">
+              <p className="font-serif text-4xl text-accent md:text-6xl">
                 {String(unit.value).padStart(2, "0")}
               </p>
               <p className="mt-1 text-xs tracking-widest text-white/55 uppercase">{unit.label}</p>
             </div>
           ))}
         </div>
-        <h1 className="font-sans text-4xl text-white md:text-6xl">Coming Soon</h1>
+        <h1 className="font-serif text-4xl text-white md:text-6xl">Coming Soon</h1>
         <p className="mx-auto mt-4 max-w-md text-sm text-white/60">
           Something exciting is brewing at {SITE.name}. Stay tuned for our new
           terrace experience and exclusive launch offers.

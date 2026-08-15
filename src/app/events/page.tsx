@@ -52,7 +52,7 @@ export default function EventsPage() {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <h3 className="font-sans text-xl text-foreground/90">{event.title}</h3>
+              <h3 className="font-serif text-xl text-foreground/90">{event.title}</h3>
               <div className="mt-2.5 flex gap-4 text-xs text-muted">
                 <span className="flex items-center gap-1.5">
                   <Clock size={11} className="text-accent" />

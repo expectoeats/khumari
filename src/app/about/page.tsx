@@ -20,7 +20,7 @@ export default function AboutPage() {
           </div>
           <div>
             <p className="mb-2 text-[10px] tracking-[0.32em] text-accent/90 uppercase font-medium">Discover</p>
-            <h2 className="font-sans text-4xl text-foreground">About {SITE.name}</h2>
+            <h2 className="font-serif text-4xl text-foreground">About {SITE.name}</h2>
             <p className="mt-6 text-sm leading-relaxed text-muted">{SITE.description}</p>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               Women-owned and proudly serving Indirapuram, Khumari is known for its
@@ -35,7 +35,7 @@ export default function AboutPage() {
       </section>
       <section className="bg-surface section-padding">
         <div className="container-custom max-w-xl mx-auto">
-          <h3 className="mb-8 text-center font-sans text-3xl text-foreground">Opening Hours</h3>
+          <h3 className="mb-8 text-center font-serif text-3xl text-foreground">Opening Hours</h3>
           <ul className="space-y-4">
             {HOURS.map((item) => (
               <li key={item.day} className="flex justify-between border-b border-border pb-3 text-sm">

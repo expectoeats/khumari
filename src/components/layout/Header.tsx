@@ -137,7 +137,7 @@ export default function Header() {
             {NAV_LINKS.map((link) =>
               "children" in link && link.children ? (
                 <div key={link.label}>
-                  <p className="px-2 py-2 text-[10px] font-semibold tracking-[0.2em] text-accent uppercase">
+                  <p className="px-2 py-2 text-[10px]  tracking-[0.2em] text-accent uppercase">
                     {link.label}
                   </p>
                   {link.children.map((child) => (

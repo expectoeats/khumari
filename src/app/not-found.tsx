@@ -14,8 +14,8 @@ export default function NotFound() {
         }}
       />
       <div className="relative z-10 px-4 text-center">
-        <p className="font-sans text-8xl text-accent md:text-9xl">404</p>
-        <h1 className="mt-4 font-sans text-2xl text-white md:text-3xl">
+        <p className="font-serif text-8xl text-accent md:text-9xl">404</p>
+        <h1 className="mt-4 font-serif text-2xl text-white md:text-3xl">
           Oops! Page Not Found!
         </h1>
         <p className="mx-auto mt-4 max-w-md text-sm text-white/60">

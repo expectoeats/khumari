@@ -21,7 +21,7 @@ export default function Button({
   onClick,
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center rounded-full font-semibold uppercase tracking-wider transition-colors duration-300";
+    "inline-flex items-center justify-center rounded-full  uppercase tracking-wider transition-colors duration-300";
 
   const variants = {
     solid: "bg-accent text-background hover:bg-accent-hover",

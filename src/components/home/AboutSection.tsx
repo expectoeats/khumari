@@ -35,7 +35,7 @@ export default function AboutSection() {
             <p className="mb-3 text-[10px] tracking-[0.32em] text-accent uppercase font-medium">
               Discover
             </p>
-            <h2 className="font-sans text-4xl text-foreground md:text-5xl">About Us</h2>
+            <h2 className="font-serif text-4xl text-foreground md:text-5xl">About Us</h2>
           </div>
 
           <div className="grid gap-12 lg:grid-cols-3 lg:gap-16">
@@ -72,7 +72,7 @@ export default function AboutSection() {
 
             {/* Right: hours */}
             <div className="lg:col-span-1">
-              <h3 className="mb-6 font-sans text-2xl text-foreground">Opening Hours</h3>
+              <h3 className="mb-6 font-serif text-2xl text-foreground">Opening Hours</h3>
               <ul className="space-y-4">
                 {HOURS.map((item) => (
                   <li
@@ -118,7 +118,7 @@ export default function AboutSection() {
                 <p className="mb-2 text-[10px] tracking-[0.32em] text-accent uppercase font-medium">
                   Discover
                 </p>
-                <h2 className="font-sans text-4xl text-[#e5cfbd] md:text-5xl">About Us</h2>
+                <h2 className="font-serif text-4xl text-[#e5cfbd] md:text-5xl">About Us</h2>
               </div>
             </FadeIn>
 
@@ -146,7 +146,7 @@ export default function AboutSection() {
 
             <FadeIn delay={400}>
               <div>
-                <h3 className="mb-6 font-sans text-2xl text-[#e5cfbd]">Opening Hours</h3>
+                <h3 className="mb-6 font-serif text-2xl text-[#e5cfbd]">Opening Hours</h3>
                 <ul className="space-y-4">
                   {HOURS.map((item) => (
                     <li

@@ -31,7 +31,7 @@ export default function Footer() {
 
           {/* About Links */}
           <div>
-            <h4 className="mb-5 text-[11px] font-semibold tracking-[0.2em] text-foreground/80 uppercase">
+            <h4 className="mb-5 text-[11px]  tracking-[0.2em] text-foreground/80 uppercase">
               About Us
             </h4>
             <ul className="space-y-3">
@@ -50,7 +50,7 @@ export default function Footer() {
 
           {/* Menu Links */}
           <div>
-            <h4 className="mb-5 text-[11px] font-semibold tracking-[0.2em] text-foreground/80 uppercase">
+            <h4 className="mb-5 text-[11px]  tracking-[0.2em] text-foreground/80 uppercase">
               All Menu
             </h4>
             <ul className="space-y-3">
@@ -69,7 +69,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="mb-5 text-[11px] font-semibold tracking-[0.2em] text-foreground/80 uppercase">
+            <h4 className="mb-5 text-[11px]  tracking-[0.2em] text-foreground/80 uppercase">
               Contact
             </h4>
             <ul className="space-y-3 text-sm text-muted">

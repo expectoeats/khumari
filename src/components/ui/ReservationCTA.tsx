@@ -48,7 +48,7 @@ export default function ReservationCTA() {
 
       <div className="relative z-10 container-custom px-4 text-center md:px-8">
         <FadeIn>
-          <h2 className="font-sans text-3xl leading-[1.2] text-white md:text-4xl lg:text-5xl">
+          <h2 className="font-serif text-3xl leading-[1.2] text-white md:text-4xl lg:text-5xl">
             Visit {SITE.name} Restaurant,
             <br />
             Make Your Reservation Today

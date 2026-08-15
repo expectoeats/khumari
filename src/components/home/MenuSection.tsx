@@ -17,11 +17,11 @@ export default function MenuSection() {
           </FadeIn>
           <FadeIn delay={150} direction="right">
             <div>
-              <p className="mb-2 text-[10px] tracking-[0.32em] text-accent/90 uppercase font-medium">Our Menus</p>
-              <h2 className="font-sans text-3xl text-foreground md:text-4xl">
+              <p className="mb-2 text-[14px] tracking-[0.32em] text-accent/90 uppercase font-medium">Our Menus</p>
+              <h2 className="font-serif text-3xl lg:text-5xl text-foreground md:text-4xl">
                 Special Menus From Our Chefs
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted">
+              <p className="mt-4 text-lg leading-relaxed text-muted">
                 From spicy chicken wings and creamy pasta to refreshing cocktails
                 and decadent desserts — discover flavours crafted for every mood
                 at Khumari.
@@ -33,7 +33,7 @@ export default function MenuSection() {
         <div className="mt-16 grid gap-12 md:grid-cols-2">
           <FadeIn delay={100}>
             <div>
-              <h3 className="mb-6 text-[10px] font-semibold tracking-[0.32em] text-accent/90 uppercase">
+              <h3 className="menu-category-label mb-6">
                 Today&apos;s Lunch
               </h3>
               {HOME_MENU_ITEMS.lunch.map((item) => (
@@ -43,7 +43,7 @@ export default function MenuSection() {
           </FadeIn>
           <FadeIn delay={250}>
             <div>
-              <h3 className="mb-6 text-[10px] font-semibold tracking-[0.32em] text-accent/90 uppercase">
+              <h3 className="menu-category-label mb-6">
                 Today&apos;s Dinner
               </h3>
               {HOME_MENU_ITEMS.dinner.map((item) => (

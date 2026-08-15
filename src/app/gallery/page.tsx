@@ -45,7 +45,7 @@ export default function GalleryPage() {
                 className={cn(
                   "rounded-full px-6 py-2 text-[10px] tracking-[0.2em] transition-all duration-200",
                   active === filter
-                    ? "bg-accent text-background font-semibold"
+                    ? "bg-accent text-background "
                     : "text-muted hover:text-accent border border-transparent hover:border-accent/30"
                 )}
               >
