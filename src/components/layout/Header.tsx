@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { MapPin, Phone, Search, ChevronDown, Menu, X } from "lucide-react";
 import { SITE, NAV_LINKS } from "@/lib/constants";
 import Button from "@/components/ui/Button";
@@ -12,7 +12,34 @@ import { cn } from "@/lib/utils";
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const dropdownTimeoutRef = useRef<number | null>(null);
   const pathname = usePathname();
+
+  const handleDropdownOpen = (label: string) => {
+    if (dropdownTimeoutRef.current) {
+      clearTimeout(dropdownTimeoutRef.current);
+      dropdownTimeoutRef.current = null;
+    }
+    setOpenDropdown(label);
+  };
+
+  const handleDropdownClose = (label: string) => {
+    dropdownTimeoutRef.current = window.setTimeout(() => {
+      if (openDropdown === label) {
+        setOpenDropdown(null);
+      }
+      dropdownTimeoutRef.current = null;
+    }, 150); // 150ms delay before closing
+  };
+
+  // Clean up timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (dropdownTimeoutRef.current) {
+        clearTimeout(dropdownTimeoutRef.current);
+      }
+    };
+  }, []); // Empty deps means run once on mount, cleanup on unmount
 
   return (
     <header className="fixed top-0 z-50 w-full  bg-background/95 backdrop-blur-sm">
@@ -55,12 +82,12 @@ export default function Header() {
           <nav className="hidden items-center gap-7  lg:flex">
             {NAV_LINKS.map((link) =>
               "children" in link && link.children ? (
-                <div
-                  key={link.label}
-                  className="relative"
-                  onMouseEnter={() => setOpenDropdown(link.label)}
-                  onMouseLeave={() => setOpenDropdown(null)}
-                >
+<div
+                   key={link.label}
+                   className="relative"
+                   onMouseEnter={() => handleDropdownOpen(link.label)}
+                   onMouseLeave={() => handleDropdownClose(link.label)}
+                 >
                   <button
                     className={cn(
                       "flex items-center gap-1 text-[13px] tracking-[0.18em] transition-colors",
@@ -78,24 +105,24 @@ export default function Header() {
                       )}
                     />
                   </button>
-                  {openDropdown === link.label && (
-                    <div className="absolute left-0 top-full mt-3 min-w-[170px] border border-border bg-background py-2 shadow-2xl shadow-black/20">
-                      {link.children.map((child) => (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          className={cn(
-                            "block px-5 py-2.5 text-[14px] tracking-wide transition-colors",
-                            pathname === child.href
-                              ? "text-accent bg-accent/5"
-                              : "text-foreground/70 hover:bg-accent/10 hover:text-accent"
-                          )}
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
+{openDropdown === link.label && (
+                     <div className="absolute left-0 top-full min-w-[170px] border border-border bg-background py-2 shadow-2xl shadow-black/20">
+                       {link.children.map((child) => (
+                         <Link
+                           key={child.href}
+                           href={child.href}
+                           className={cn(
+                             "block px-5 py-2.5 text-[14px] tracking-wide transition-colors",
+                             pathname === child.href
+                               ? "text-accent bg-accent/5"
+                               : "text-foreground/70 hover:bg-accent/10 hover:text-accent"
+                           )}
+                         >
+                           {child.label}
+                         </Link>
+                       ))}
+                     </div>
+                   )}
                 </div>
               ) : (
                 <Link
