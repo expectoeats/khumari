@@ -25,7 +25,7 @@ export default function PromoBanner() {
   const isLight = isDark === false;
 
   return (
-    <section className="relative flex min-h-[220px] items-center overflow-hidden md:min-h-[300px]">
+    <section className="relative flex min-h-[220px] lg:text-left text-center items-center overflow-hidden md:min-h-[300px]">
       <Image
         src={IMAGES.promo}
         alt="10% off promotion"
@@ -46,10 +46,10 @@ export default function PromoBanner() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-16" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 " />
 
-      <div className="relative z-10 container-custom flex w-full flex-col items-start justify-between gap-6 px-4 md:flex-row md:items-center md:px-8">
+      <div className="relative z-10 container-custom  lg:text-left text-center  flex w-full flex-col items-start justify-between gap-6 px-4 md:flex-row md:items-center md:px-8">
         <FadeIn direction="left">
           <div className="text-[#e5cfbd]">
-            <h2 className="font-serif text-[45px] md:text-4xl">
+            <h2 className="font-serif text-[25px] lg:text-5xl">
               Get A Flat 10% Off On Your Food
             </h2>
             <p className="mt-2 text-sm ">
@@ -57,8 +57,8 @@ export default function PromoBanner() {
             </p>
           </div>
         </FadeIn>
-        <FadeIn delay={200} direction="right">
-          <Button href="/reservation" size="lg">
+        <FadeIn delay={200} direction="right" >
+          <Button href="/reservation" className="lg:text-left text-center " size="lg">
             Reserve Now
           </Button>
         </FadeIn>

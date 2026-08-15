@@ -93,7 +93,7 @@ export default function AboutSection() {
 
   // ── DARK MODE: full-bleed image background with overlays ──────────
   return (
-    <section id="about" className="relative -mt-24 bg-background pt-24 md:-mt-32 md:pt-32">
+    <section id="about" className="relative -mt-24 lg:text-left text-center bg-background pt-24 md:-mt-32 md:pt-32">
       <div className="relative min-h-[620px] md:min-h-[720px]">
         <Image
           src={IMAGES.about}
