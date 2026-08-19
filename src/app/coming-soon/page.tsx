@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Button from "@/components/ui/Button";
 import { SITE } from "@/lib/constants";
@@ -18,7 +18,7 @@ function getTimeLeft(target: Date) {
 }
 
 export default function ComingSoonPage() {
-  const target = new Date("2026-12-31T00:00:00");
+  const target = useMemo(() => new Date("2026-12-31T00:00:00"), []);
   const [time, setTime] = useState(getTimeLeft(target));
 
   useEffect(() => {

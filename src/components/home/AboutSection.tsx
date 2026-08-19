@@ -93,7 +93,7 @@ export default function AboutSection() {
 
   // ── DARK MODE: full-bleed image background with overlays ──────────
   return (
-    <section id="about" className="relative -mt-24 lg:text-left text-center bg-background pt-24 md:-mt-32 md:pt-32">
+    <section id="about" className="relative -mt-16 lg:text-left text-center bg-background pt-20 md:-mt-24 md:pt-28">
       <div className="relative min-h-[620px] md:min-h-[720px]">
         <Image
           src={IMAGES.about}
@@ -112,7 +112,7 @@ export default function AboutSection() {
         <div className="fade-section-top pointer-events-none absolute inset-x-0 top-0 z-[1] h-80 md:h-52" />
 
         <div className="relative z-10 container-custom section-padding">
-          <div className="grid gap-10 lg:grid-cols-3 lg:gap-16">
+          <div className="grid items-center gap-10 lg:grid-cols-3 lg:gap-16">
             <FadeIn delay={100}>
               <div>
                 <p className="mb-2 text-[10px] tracking-[0.32em] text-accent uppercase font-medium">

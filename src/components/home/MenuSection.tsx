@@ -1,11 +1,42 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { IMAGES } from "@/lib/images";
 import { HOME_MENU_ITEMS } from "@/lib/menu-data";
+import { getMenuItems } from "@/lib/admin-store";
 import MenuItemRow from "@/components/ui/MenuItemRow";
 import Button from "@/components/ui/Button";
 import FadeIn from "@/components/ui/FadeIn";
 
+type MenuCardItem = { name: string; description: string; price: string };
+
 export default function MenuSection() {
+  const [menuItems, setMenuItems] = useState<{ lunch: MenuCardItem[]; dinner: MenuCardItem[] }>({
+    lunch: [...HOME_MENU_ITEMS.lunch],
+    dinner: [...HOME_MENU_ITEMS.dinner],
+  });
+
+  useEffect(() => {
+    const items = getMenuItems();
+    if (items.length > 0) {
+      const lunch = items.filter((item) => item.available).slice(0, 3);
+      const dinner = items.filter((item) => item.available).slice(3, 6);
+      setMenuItems({
+        lunch: lunch.map((item) => ({
+          name: item.name,
+          description: item.description,
+          price: `₹${item.price}`,
+        })),
+        dinner: dinner.map((item) => ({
+          name: item.name,
+          description: item.description,
+          price: `₹${item.price}`,
+        })),
+      });
+    }
+  }, []);
+
   return (
     <section className="section-padding">
       <div className="container-custom">
@@ -33,20 +64,16 @@ export default function MenuSection() {
         <div className="mt-16 grid gap-12 md:grid-cols-2">
           <FadeIn delay={100}>
             <div>
-              <h3 className="menu-category-label mb-6">
-                Today&apos;s Lunch
-              </h3>
-              {HOME_MENU_ITEMS.lunch.map((item) => (
+              <h3 className="menu-category-label mb-6">Today&apos;s Lunch</h3>
+              {menuItems.lunch.map((item) => (
                 <MenuItemRow key={item.name} {...item} />
               ))}
             </div>
           </FadeIn>
           <FadeIn delay={250}>
             <div>
-              <h3 className="menu-category-label mb-6">
-                Today&apos;s Dinner
-              </h3>
-              {HOME_MENU_ITEMS.dinner.map((item) => (
+              <h3 className="menu-category-label mb-6">Today&apos;s Dinner</h3>
+              {menuItems.dinner.map((item) => (
                 <MenuItemRow key={item.name} {...item} />
               ))}
             </div>
@@ -54,9 +81,7 @@ export default function MenuSection() {
         </div>
 
         <FadeIn className="mt-12 text-center" delay={300}>
-          <Button href="/menu" size="lg">
-            Full Menu
-          </Button>
+          <Button href="/menu" size="lg">Full Menu</Button>
         </FadeIn>
       </div>
     </section>

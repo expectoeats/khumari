@@ -296,3 +296,171 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   filter: none;
   opacity: 0.6;
 }
+
+/* ════════════════════════════════════════════════════════════════
+   ADMIN PANEL — Design System Tokens
+   Restrained, information-focused, production-grade dark theme.
+   No gradients, no decorative effects, only semantic styling.
+   ════════════════════════════════════════════════════════════════ */
+.admin-shell {
+  --admin-bg:            #0B0C0F;
+  --admin-surface:       #121418;
+  --admin-surface-2:     #171A1F;
+  --admin-border:        #23262D;
+  --admin-border-soft:   #1A1C21;
+  --admin-text:          #E6E4E0;
+  --admin-text-secondary:#8F8A83;
+  --admin-text-muted:    #615D57;
+  --admin-accent:        #E5CFBD;
+  --admin-accent-hover:  #D4BC8F;
+  --admin-accent-soft:   #E5CFBD14;
+  --admin-accent-border: #E5CFBD26;
+
+  --admin-success:       #3D8A5B;
+  --admin-success-soft:  #15251B;
+  --admin-success-border:#1F3A29;
+  --admin-warning:       #B8862B;
+  --admin-warning-soft:  #2A2112;
+  --admin-warning-border:#3A2E18;
+  --admin-danger:        #C24B4B;
+  --admin-danger-soft:   #2A1515;
+  --admin-danger-border: #3A1E1E;
+  --admin-info:          #3D7EA8;
+  --admin-info-soft:     #15252E;
+  --admin-info-border:   #1F3442;
+
+  --admin-radius-sm:     4px;
+  --admin-radius:        6px;
+  --admin-radius-lg:     8px;
+
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* ─── Admin reset — enforce restrained styling ────────────────── */
+.admin-shell *,
+.admin-shell *::before,
+.admin-shell *::after {
+  box-sizing: border-box;
+}
+
+.admin-shell h1,
+.admin-shell h2,
+.admin-shell h3,
+.admin-shell h4 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.admin-shell code,
+.admin-shell kbd,
+.admin-shell .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-feature-settings: normal;
+}
+
+/* ─── Focus ring — visible, keyboard-only friendly ────────────── */
+.admin-shell :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 2px;
+}
+
+/* ─── Scrollbar (subtle) ──────────────────────────────────────── */
+.admin-shell ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.admin-shell ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.admin-shell ::-webkit-scrollbar-thumb {
+  background: var(--admin-border);
+  border: 2px solid var(--admin-bg);
+  border-radius: 10px;
+}
+.admin-shell ::-webkit-scrollbar-thumb:hover {
+  background: var(--admin-border-soft);
+}
+
+/* ─── Kbd styling for shortcuts ───────────────────────────────── */
+.admin-shell kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  background: var(--admin-surface-2);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-sm);
+  font-size: 10px;
+  color: var(--admin-text-secondary);
+  line-height: 1;
+}
+
+/* ─── Subtle divider line ──────────────────────────────────────── */
+.admin-hr {
+  height: 1px;
+  background: var(--admin-border-soft);
+  border: 0;
+  margin: 0;
+}
+
+/* ─── Recharts tooltip override for admin ─────────────────────── */
+.admin-shell .recharts-tooltip-wrapper {
+  outline: none;
+}
+.admin-shell .recharts-default-tooltip {
+  background: var(--admin-surface) !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: var(--admin-radius) !important;
+  box-shadow: none !important;
+  padding: 10px 12px !important;
+}
+.admin-shell .recharts-tooltip-label {
+  color: var(--admin-text-secondary) !important;
+  font-size: 11px !important;
+  margin-bottom: 4px !important;
+}
+.admin-shell .recharts-tooltip-item {
+  color: var(--admin-text) !important;
+  font-size: 12px !important;
+}
+.admin-shell .recharts-tooltip-item-value {
+  color: var(--admin-text) !important;
+  font-weight: 500 !important;
+}
+.admin-shell .recharts-tooltip-item-name {
+  color: var(--admin-text-secondary) !important;
+}
+
+/* ─── Selection ───────────────────────────────────────────────── */
+.admin-shell ::selection {
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+}
+
+/* ─── Transition restraint — only color/border, no transform bounce */
+.admin-shell button,
+.admin-shell a,
+.admin-shell input,
+.admin-shell select,
+.admin-shell textarea {
+  transition: background-color 120ms ease,
+              border-color 120ms ease,
+              color 120ms ease,
+              fill 120ms ease,
+              stroke 120ms ease,
+              opacity 120ms ease;
+  transition-behavior: normal;
+}
+.admin-shell button:hover,
+.admin-shell a:hover,
+.admin-shell input:hover,
+.admin-shell select:hover,
+.admin-shell textarea:hover {
+  transition-duration: 80ms;
+}

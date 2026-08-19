@@ -1,7 +1,6 @@
 import "./globals.css";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 import ThemeProvider from "@/components/ThemeProvider";
+import SiteShell from "@/components/layout/SiteShell";
 import { SITE } from "@/lib/constants";
 
 export const metadata = {
@@ -19,9 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem={false}
           disableTransitionOnChange={false}
         >
-          <Header />
-          <main className="pt-[108px]">{children}</main>
-          <Footer />
+          <SiteShell>{children}</SiteShell>
         </ThemeProvider>
       </body>
     </html>
