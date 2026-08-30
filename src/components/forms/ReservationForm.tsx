@@ -6,16 +6,39 @@ const inputClass =
   "w-full rounded-2xl border border-border/80 bg-surface/60 px-4 py-3.5 text-sm text-foreground placeholder:text-muted/70 focus:border-accent/70 focus:outline-none transition-colors duration-200";
 
 const seatingOptions = ["Outdoor Terrace", "Indoor Lounge", "Bar Counter"];
+
 const occasionOptions = [
   "Birthday",
   "Anniversary",
   "Corporate Meeting",
   "Date Night",
+  "Cocktail Party",
+  "Pre-Wedding Celebration",
+  "Wedding Reception",
   "Other",
 ];
 
-export default function ReservationForm() {
+// Map URL ?type= values to dropdown option labels
+const TYPE_MAP: Record<string, string> = {
+  "cocktail-party":        "Cocktail Party",
+  "pre-wedding":           "Pre-Wedding Celebration",
+  "wedding-reception":     "Wedding Reception",
+};
+
+type Props = {
+  defaultOccasion?: string; // raw ?type= value from URL
+};
+
+export default function ReservationForm({ defaultOccasion }: Props) {
   const [selectedSeating, setSelectedSeating] = useState("Outdoor Terrace");
+
+  // Resolve defaultOccasion from URL param → dropdown label
+  const resolvedOccasion =
+    (defaultOccasion && TYPE_MAP[defaultOccasion]) ||
+    defaultOccasion ||
+    "Birthday";
+
+  const [selectedOccasion, setSelectedOccasion] = useState(resolvedOccasion);
 
   return (
     <form
@@ -29,6 +52,13 @@ export default function ReservationForm() {
         <h2 className="mt-3 font-serif text-4xl text-foreground md:text-5xl">
           Reserve Your Table
         </h2>
+        {/* Show selected occasion banner if pre-filled from wedding page */}
+        {defaultOccasion && TYPE_MAP[defaultOccasion] && (
+          <p className="mt-2 text-sm text-accent/80">
+            Enquiry for:{" "}
+            <span className="font-medium text-accent">{TYPE_MAP[defaultOccasion]}</span>
+          </p>
+        )}
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
@@ -71,9 +101,7 @@ export default function ReservationForm() {
             Time Slot
           </span>
           <select className={inputClass} defaultValue="">
-            <option value="" disabled>
-              Select preferred time
-            </option>
+            <option value="" disabled>Select preferred time</option>
             <option value="6:00 PM">6:00 PM</option>
             <option value="7:00 PM">7:00 PM</option>
             <option value="8:00 PM">8:00 PM</option>
@@ -87,9 +115,7 @@ export default function ReservationForm() {
             Number of Guests
           </span>
           <select className={inputClass} defaultValue="">
-            <option value="" disabled>
-              Select guests
-            </option>
+            <option value="" disabled>Select guests</option>
             <option value="2">2 Guests</option>
             <option value="4">4 Guests</option>
             <option value="6">6 Guests</option>
@@ -124,7 +150,11 @@ export default function ReservationForm() {
           <span className="mb-2 block text-[11px] font-medium uppercase tracking-[0.24em] text-accent">
             Special Occasion / Request
           </span>
-          <select className={inputClass} defaultValue="Birthday">
+          <select
+            className={inputClass}
+            value={selectedOccasion}
+            onChange={(e) => setSelectedOccasion(e.target.value)}
+          >
             {occasionOptions.map((option) => (
               <option key={option} value={option}>
                 {option}
@@ -135,7 +165,7 @@ export default function ReservationForm() {
       </div>
 
       <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-border/70 pt-6 sm:flex-row">
-        <p className="text-sm text-muted">We’ll confirm your table within 10–15 minutes.</p>
+        <p className="text-sm text-muted">We'll confirm your table within 10–15 minutes.</p>
         <button
           type="submit"
           className="inline-flex items-center justify-center rounded-full bg-accent px-8 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-background transition-colors duration-300 hover:bg-accent-hover"

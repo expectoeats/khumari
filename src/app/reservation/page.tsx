@@ -1,4 +1,5 @@
 import ReservationForm from "@/components/forms/ReservationForm";
+import PageHero from "@/components/ui/PageHero";
 import { SITE } from "@/lib/constants";
 import { IMAGES } from "@/lib/images";
 
@@ -34,7 +35,7 @@ const policyItems = [
   },
   {
     title: "Large Groups",
-    description: "For parties larger than 10 guests, please contact our VIP Host directly at +91-8588855451.",
+    description: "For parties larger than 10 guests, please contact our VIP Host directly at +91-8588855457.",
   },
 ];
 
@@ -51,45 +52,15 @@ export const metadata = {
   title: `Reservation | ${SITE.fullName}`,
 };
 
-export default function ReservationPage() {
+type Props = {
+  searchParams: Promise<{ type?: string }>;
+};
+
+export default async function ReservationPage({ searchParams }: Props) {
+  const { type } = await searchParams;
   return (
     <main className="bg-background text-foreground">
-      <section className="relative isolate overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src={IMAGES.reservation}
-            alt="Terrace lounge reservation backdrop"
-            className="h-full w-full object-cover opacity-70"
-          />
-        </div>
-        <div className="overlay-dark absolute inset-0" />
-
-        <div className="container-custom relative z-10 flex min-h-[80vh] items-center">
-          <div className="max-w-2xl py-20 md:py-28">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.44em] text-accent">
-              Premium terrace experience
-            </p>
-            <h1 className="font-serif text-5xl leading-none text-white md:text-7xl">
-              Experience High-Altitude Dining & Nightlife
-            </h1>
-            <p className="mt-6 max-w-xl text-base text-white/80 md:text-lg">
-              Reserve your spot for curated mixology, live music, and unforgettable terrace vibes.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="#reservation-form"
-                className="inline-flex items-center justify-center rounded-full bg-accent px-8 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-background transition-colors duration-300 hover:bg-accent-hover"
-              >
-                Reserve Your Table
-              </a>
-              <span className="text-xs uppercase tracking-[0.24em] text-white/65">
-                Open daily · 12:00 PM – 1:00 AM
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero title="Reservation" image={IMAGES.reservation} />
 
       <section className="section-padding pb-8">
         <div className="container-custom">
@@ -112,7 +83,7 @@ export default function ReservationPage() {
 
       <section id="reservation-form" className="section-padding pt-0">
         <div className="container-custom">
-          <ReservationForm />
+          <ReservationForm defaultOccasion={type} />
         </div>
       </section>
 

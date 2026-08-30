@@ -86,7 +86,7 @@ export default function TestimonialSection() {
             >
               {/* ─── REVIEW TEXT (center) ─── */}
               <blockquote
-                className="mx-auto max-w-3xl leading-[1.7] text-[#e5cfbd] md:leading-[1.85]"
+                className="mx-auto max-w-3xl leading-[1.7] text-foreground/80 md:leading-[1.85]"
                 style={{
                   fontFamily: '"Montserrat", sans-serif',
                   fontSize: "clamp(1.05rem, 1.8vw, 1.45rem)",
@@ -105,10 +105,9 @@ export default function TestimonialSection() {
 
               {/* ─── NAME (accent, centered) ─── */}
               <div
-                className="mt-6"
+                className="mt-6 text-foreground"
                 style={{
                   fontFamily: '"Playfair Display", serif',
-                  color: "var(--accent)",
                   fontSize: "22px",
                   fontWeight: 500,
                   lineHeight: "1.3em",

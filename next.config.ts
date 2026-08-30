@@ -8,6 +8,26 @@ const nextConfig: NextConfig = {
         hostname: "kit.pndrnt.com",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "img.magnific.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "encrypted-tbn0.gstatic.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "www.citypng.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+        pathname: "/**",
+      },
     ],
   },
 };

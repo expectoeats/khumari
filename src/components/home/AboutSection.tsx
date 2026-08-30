@@ -93,45 +93,48 @@ export default function AboutSection() {
 
   // ── DARK MODE: full-bleed image background with overlays ──────────
   return (
-    <section id="about" className="relative -mt-16 lg:text-left text-center bg-background pt-20 md:-mt-24 md:pt-28">
+    <section id="about" className="relative bg-background">
       <div className="relative min-h-[620px] md:min-h-[720px]">
         <Image
           src={IMAGES.about}
           alt="About Khumari"
           fill
           className="object-cover"
-          style={{ opacity: 1 }}
         />
+        {/* Single flat overlay — no gradients */}
         <div
           className="absolute inset-0"
+          style={{ background: "rgba(0,0,0,0.68)" }}
+        />
+        {/* Top fade — creates visual separation from hero section */}
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-36"
           style={{
-            background:
-              "linear-gradient(to bottom, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.68) 40%, rgba(0,0,0,0.82) 100%)",
+            background: "linear-gradient(to bottom, rgba(0,0,0,0.90) 0%, transparent 100%)",
           }}
         />
-        <div className="fade-section-top pointer-events-none absolute inset-x-0 top-0 z-[1] h-80 md:h-52" />
 
-        <div className="relative z-10 container-custom section-padding">
+        <div className="relative z-10 container-custom section-padding lg:text-left text-center">
           <div className="grid items-center gap-10 lg:grid-cols-3 lg:gap-16">
             <FadeIn delay={100}>
               <div>
                 <p className="mb-2 text-[10px] tracking-[0.32em] text-accent uppercase font-medium">
                   Discover
                 </p>
-                <h2 className="font-serif text-4xl text-[#e5cfbd] md:text-5xl">About Us</h2>
+                <h2 className="font-serif text-4xl text-white md:text-5xl">About Us</h2>
               </div>
             </FadeIn>
 
             <FadeIn delay={250}>
               <div>
-                <p className="text-sm leading-relaxed text-[#e5cfbd] md:text-base">
+                <p className="text-sm leading-relaxed text-white/85 md:text-base">
                   Located on the 3rd floor of Eros Market Place in Indirapuram,
                   Khumari Terrace Bar &amp; Lounge offers a vibrant terrace ambience
                   with aesthetic interiors and soothing vibes. From chicken momos
                   and fish fingers to sizzlers and cocktails — every dish is crafted
                   to delight.
                 </p>
-                <p className="mt-4 text-sm leading-relaxed text-[#e5cfbd] md:text-base">
+                <p className="mt-4 text-sm leading-relaxed text-white/85 md:text-base">
                   Whether it&apos;s a pre-Holi celebration, a casual evening with
                   friends, or a special date night, Khumari is the perfect spot
                   for unforgettable experiences. Rated 4.6 stars by our guests.
@@ -146,15 +149,15 @@ export default function AboutSection() {
 
             <FadeIn delay={400}>
               <div>
-                <h3 className="mb-6 font-serif text-2xl text-[#e5cfbd]">Opening Hours</h3>
+                <h3 className="mb-6 font-serif text-2xl text-white">Opening Hours</h3>
                 <ul className="space-y-4">
                   {HOURS.map((item) => (
                     <li
                       key={item.day}
-                      className="flex justify-between border-b border-white/15 pb-3 text-sm"
+                      className="flex justify-between border-b border-white/20 pb-3 text-sm"
                     >
-                    <span className="text-[#e5cfbd]">{item.day}</span>
-                      <span className="text-[#e5cfbd]">{item.time}</span>
+                      <span className="text-white/75">{item.day}</span>
+                      <span className="text-white font-medium">{item.time}</span>
                     </li>
                   ))}
                 </ul>

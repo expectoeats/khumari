@@ -51,7 +51,7 @@ export default function HeroSection() {
   const isLightMode = isDark === false;
 
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden">
+    <section className="relative flex h-dvh min-h-[600px] flex-col overflow-hidden">
       {IMAGES.heroSlides.map((src, index) => (
         <Image
           key={src}
@@ -67,21 +67,21 @@ export default function HeroSection() {
         />
       ))}
 
-      {/* Overlay — controlled by CSS for dark, inline for light */}
-      <div className="overlay-dark absolute inset-0 z-[1]" />
-
-      {/* Radial vignette */}
+      {/* Single flat semi-transparent overlay — no gradients */}
       <div
         className="absolute inset-0 z-[1]"
+        style={{ background: "rgba(0,0,0,0.28)" }}
+      />
+      {/* Bottom fade — matches About section top opacity for seamless transition */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-52"
         style={{
-          background: isLightMode
-            ? "radial-gradient(ellipse at center, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.48) 100%)"
-            : "radial-gradient(ellipse at center, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.42) 100%)",
+          background: "linear-gradient(to top, rgba(0,0,0,0.90) 0%, transparent 100%)",
         }}
       />
-      
 
-      <div className="relative z-10 px-4 text-center">
+      {/* Centre content */}
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 text-center">
         <p
           className="mb-5 text-[13px] tracking-[0.38em] text-accent/90 uppercase font-medium"
           style={textStyle(0)}
@@ -96,9 +96,13 @@ export default function HeroSection() {
           <br />
           taste of food
         </h1>
+      </div>
+
+      {/* Scroll arrow — pinned to bottom edge of hero */}
+      <div className="relative z-10 flex justify-center pb-8">
         <a
           href="#about"
-          className="mt-12 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-white/80 transition-all duration-300 hover:border-accent hover:text-accent hover:scale-110"
+          className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-white/80 transition-all duration-300 hover:border-accent hover:text-accent hover:scale-110"
           style={textStyle(500)}
           aria-label="Scroll down"
         >

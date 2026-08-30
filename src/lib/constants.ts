@@ -4,10 +4,17 @@ export const SITE = {
   fullName: "Khumari - Terrace Bar & Lounge",
   hindiName: "खुमारी - टैरेस बार & लाउंज",
   address:
-    "3rd Floor, Eros Market Place, Niti Khand 3, Indirapuram, Ghaziabad, Uttar Pradesh",
-  phone: "085888 55451",
+    "3rd Floor, J9WG+R23 Eros Market Place, Niti Khand 3, Indirapuram, Ghaziabad, Uttar Pradesh 201010",
+  phone: "+91 85888 55457",
+  whatsapp: "918588855457", // E.164 without + for wa.me links
+  googleMapsUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.7!2d77.3754!3d28.6448!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zKhumari+Terrace+Bar+%26+Lounge!5e0!3m2!1sen!2sin!4v1!5m2!1sen!2sin",
+  googleMapsLink:
+    "https://maps.app.goo.gl/khumari-terrace-bar-indirapuram",
   email: "reservation@khumarilounge.in",
   website: "https://khumarilounge.in",
+  swiggy: "https://www.swiggy.com/",   // update with actual restaurant link
+  zomato: "https://www.zomato.com/",  // update with actual restaurant link
   priceRange: "₹600 – ₹1,800",
   rating: 4.6,
   reviews: 78,
@@ -33,6 +40,7 @@ export const NAV_LINKS = [
     children: [
       { label: "Gallery", href: "/gallery" },
       { label: "Events", href: "/events" },
+      { label: "Wedding & Celebrations", href: "/wedding" },
       { label: "Our Chefs", href: "/our-chefs" },
       { label: "FAQ", href: "/faq" },
       { label: "Coming Soon", href: "/coming-soon" },
@@ -49,6 +57,7 @@ export const FOOTER_LINKS = {
     { label: "Our Chefs", href: "/our-chefs" },
     { label: "FAQ", href: "/faq" },
     { label: "Reservation", href: "/reservation" },
+    { label: "Wedding & Celebrations", href: "/wedding" },
   ],
   menu: [
     { label: "All Menu", href: "/menu" },

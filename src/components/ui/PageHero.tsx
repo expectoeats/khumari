@@ -4,14 +4,15 @@ import { cn } from "@/lib/utils";
 type PageHeroProps = {
   title: string;
   image: string;
+  subtitle?: string;
   className?: string;
 };
 
-export default function PageHero({ title, image, className }: PageHeroProps) {
+export default function PageHero({ title, image, subtitle, className }: PageHeroProps) {
   return (
     <section
       className={cn(
-        "relative flex h-[46vh] min-h-[280px] items-center justify-center overflow-hidden",
+        "relative flex h-[46vh] min-h-[280px] flex-col items-center justify-center overflow-hidden",
         className
       )}
     >
@@ -37,6 +38,11 @@ export default function PageHero({ title, image, className }: PageHeroProps) {
       <h1 className="relative z-10 font-serif text-4xl tracking-wide text-white drop-shadow-lg md:text-5xl lg:text-6xl">
         {title}
       </h1>
+      {subtitle && (
+        <p className="relative z-10 mt-4 max-w-xl px-4 text-center text-sm text-white/70 drop-shadow md:text-base">
+          {subtitle}
+        </p>
+      )}
     </section>
   );
 }

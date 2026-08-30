@@ -131,9 +131,19 @@ body {
   font-style: normal;
 }
 
+/* Light mode: use dark foreground for readability */
+[data-theme="light"] .menu-item-title,
+[data-theme="light"] .menu-item-price {
+  color: #2a1f14 !important;
+}
+
 /* Dotted separator between title and price — Djaen uses fine dashes */
 .menu-item-dots {
   border-bottom: 1px dashed rgba(229, 207, 189, 0.35) !important;
+}
+
+[data-theme="light"] .menu-item-dots {
+  border-bottom: 1px dashed rgba(42, 31, 20, 0.25) !important;
 }
 
 /* Menu category labels like POPULAR DISHES / TODAY'S LUNCH — match Djaen */
@@ -267,6 +277,13 @@ article {
 /* Subtle top border on sections that sit on plain bg in light mode */
 [data-theme="light"] .section-divider {
   border-top: 1px solid var(--border);
+}
+
+/* Solid accent button: in light mode --background is cream,
+   low contrast against gold. Force white text for WCAG AA. */
+[data-theme="light"] a.bg-accent,
+[data-theme="light"] button.bg-accent {
+  color: #ffffff !important;
 }
 
 /* ─── INPUTS ──────────────────────────────────────────────────── */

@@ -205,7 +205,7 @@ export const DEMO_CONTENT = {
     weekdays: "12:00 PM – 11:00 PM",
     weekends: "11:00 AM – 11:30 PM",
   },
-  contactPhone: "+91 98765 43210",
+  contactPhone: "+91 85888 55457",
   contactEmail: "info@khumari.com",
   contactAddress: "Plot 12, Sector 4, Indirapuram, Ghaziabad, UP – 201014",
   socialLinks: {
