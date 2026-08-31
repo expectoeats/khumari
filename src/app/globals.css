@@ -289,6 +289,23 @@ article {
   from { opacity: 0; transform: translateX(20px); }
   to { opacity: 1; transform: translateX(0); }
 }
+@keyframes modal-enter {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes modal-exit {
+  from { opacity: 1; transform: scale(1) translateY(0); }
+  to { opacity: 0; transform: scale(0.9) translateY(20px); }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+@keyframes success-check {
+  0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+  50% { transform: scale(1.2) rotate(0deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
 
 /* Only apply CSS-based animations in dark mode */
 :not([data-theme="light"]) .animate-fade-in-up {
@@ -306,6 +323,26 @@ article {
 }
 .animate-step-transition {
   animation: step-transition 0.3s ease-out forwards;
+}
+.animate-modal-enter {
+  animation: modal-enter 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-modal-exit {
+  animation: modal-exit 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+.animate-success-check {
+  animation: success-check 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Modal backdrop fixes */
+body.modal-open {
+  overflow: hidden !important;
+  position: fixed !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .reservation-booking-section {
@@ -605,7 +642,7 @@ article {
   border: 1px solid var(--form-card-border);
   background: var(--form-card-bg);
   color: var(--form-text-sec);
-  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, color 180ms ease;
 }
 
 .reservation-date-chip {
@@ -673,7 +710,7 @@ article {
   border-color: #E4C590;
   background: linear-gradient(180deg, rgba(228,197,144,0.2), rgba(140,109,59,0.08));
   color: var(--form-label);
-  box-shadow: inset 0 -3px 0 rgba(228,197,144,0.5), 0 14px 34px rgba(140,109,59,0.14);
+  border-bottom: 3px solid rgba(228,197,144,0.5);
 }
 
 .reservation-date-chip.is-selected span,
@@ -697,7 +734,7 @@ article {
   font-size: 14px;
   line-height: 1.5;
   padding: 13px 15px;
-  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease;
 }
 
 .reservation-input::placeholder {
@@ -706,7 +743,7 @@ article {
 
 .reservation-input:focus {
   border-color: #8C6D3B;
-  box-shadow: 0 0 0 4px rgba(140,109,59,0.14);
+
 }
 
 .reservation-segmented {
@@ -810,7 +847,7 @@ article {
 
 .reservation-seating-card svg {
   color: rgba(255, 255, 255, 0.7);
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+
 }
 
 .reservation-seating-card strong,
@@ -821,19 +858,16 @@ article {
 .reservation-seating-card strong {
   color: #fff;
   font-size: 14px;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
 .reservation-seating-card small {
   margin-top: 2px;
   color: rgba(255, 255, 255, 0.65);
   font-size: 10px;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 .reservation-seating-card.is-selected {
   border-color: #E4C590;
-  box-shadow: 0 0 0 1px rgba(228,197,144,0.3), 0 14px 34px rgba(140,109,59,0.25);
 }
 
 .reservation-seating-card.is-selected svg,
@@ -946,13 +980,13 @@ article {
   line-height: 1.2;
   padding: 13px 20px;
   text-transform: uppercase;
-  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease, opacity 180ms ease;
 }
 
 .reservation-primary-action {
   background: #8C6D3B;
   color: #fffefa;
-  box-shadow: 0 14px 30px rgba(140,109,59,0.24);
+
 }
 
 .reservation-secondary-action {

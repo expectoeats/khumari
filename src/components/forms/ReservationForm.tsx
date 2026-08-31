@@ -20,6 +20,7 @@ import {
   Phone,
   MessageSquare
 } from "lucide-react";
+import SuccessModal from "@/components/ui/SuccessModal";
 
 interface ReservationFormProps {
   defaultOccasion?: string;
@@ -35,6 +36,7 @@ export default function ReservationForm({ defaultOccasion }: ReservationFormProp
   const [selectedOccasion, setSelectedOccasion] = useState<string>("");
   const [customOccasion, setCustomOccasion] = useState<string>("");
   const [showLeftArrow, setShowLeftArrow] = useState<boolean>(false);
+  const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -182,15 +184,23 @@ export default function ReservationForm({ defaultOccasion }: ReservationFormProp
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", {
-      date: dates[selectedDate]?.fullDate,
-      time: selectedTime,
-      seating: selectedSeating,
+    
+    const reservationData = {
+      date: dates[selectedDate]?.fullDate || "",
+      time: selectedTime || "",
       guests: guestCount,
+      seating: selectedSeating || "",
       mealType,
       occasion: selectedOccasion === "other" ? customOccasion : selectedOccasion,
+    };
+
+    console.log("Form submitted:", {
+      ...reservationData,
       ...formData,
     });
+
+    console.log("Opening modal with data:", reservationData);
+    setShowSuccessModal(true);
   };
 
   const handleNextStep = () => {
@@ -276,7 +286,7 @@ export default function ReservationForm({ defaultOccasion }: ReservationFormProp
         <h2 className="font-serif text-3xl text-[#E4C590] md:text-4xl mb-2">
           {getStepTitle()}
         </h2>
-        <div className="flex gap-4 text-xs text-white/50">
+        <div className="flex flex-wrap gap-2 md:gap-4 text-xs text-white/50">
           <span className={currentStep >= 1 ? "text-[#E4C590]" : ""}>
             {currentStep >= 1 ? <Check className="w-3 h-3 inline mr-1" /> : <span className="inline-block w-3 h-3 border border-white/20 rounded-full mr-1" />}
             Seating & Guests
@@ -308,21 +318,21 @@ export default function ReservationForm({ defaultOccasion }: ReservationFormProp
                 <button
                   type="button"
                   onClick={() => setGuestCount(Math.max(1, guestCount - 1))}
-                  className="w-14 h-14 rounded-full border border-white/10 bg-white/5 text-white/50 hover:border-[#E4C590] hover:text-[#E4C590] transition-all flex items-center justify-center group"
+                  className="w-12 h-12 md:w-14 md:h-14 rounded-full border border-white/10 bg-white/5 text-white/50 hover:border-[#E4C590] hover:text-[#E4C590] transition-all flex items-center justify-center group"
                 >
-                  <Minus className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                  <Minus className="w-4 h-4 md:w-5 md:h-5 group-hover:scale-110 transition-transform" />
                 </button>
 
-                <span className="text-[#E4C590] text-5xl font-serif font-semibold w-20 text-center">
+                <span className="text-[#E4C590] text-4xl md:text-5xl font-serif font-semibold w-16 md:w-20 text-center">
                   {guestCount}
                 </span>
 
                 <button
                   type="button"
                   onClick={() => setGuestCount(Math.min(20, guestCount + 1))}
-                  className="w-14 h-14 rounded-full border border-white/10 bg-white/5 text-white/50 hover:border-[#E4C590] hover:text-[#E4C590] transition-all flex items-center justify-center group"
+                  className="w-12 h-12 md:w-14 md:h-14 rounded-full border border-white/10 bg-white/5 text-white/50 hover:border-[#E4C590] hover:text-[#E4C590] transition-all flex items-center justify-center group"
                 >
-                  <Plus className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                  <Plus className="w-4 h-4 md:w-5 md:h-5 group-hover:scale-110 transition-transform" />
                 </button>
               </div>
             </div>
@@ -334,13 +344,13 @@ export default function ReservationForm({ defaultOccasion }: ReservationFormProp
                 Seating Preference
               </p>
 
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {seatingOptions.map((option) => (
                   <button
                     key={option.id}
                     type="button"
                     onClick={() => setSelectedSeating(option.id)}
-                    className={`relative min-h-[180px] rounded-2xl border-2 overflow-hidden transition-all cursor-pointer group ${
+                    className={`relative min-h-[140px] md:min-h-[180px] rounded-2xl border-2 overflow-hidden transition-all cursor-pointer group ${
                       selectedSeating === option.id
                         ? "border-[#E4C590]"
                         : "border-white/10 hover:border-[#E4C590]/50"
@@ -381,11 +391,11 @@ export default function ReservationForm({ defaultOccasion }: ReservationFormProp
             <button
               type="button"
               onClick={handleNextStep}
-              className="group relative inline-flex items-center justify-between w-full px-8 py-4 overflow-hidden rounded-full font-semibold tracking-widest text-xs uppercase text-white transition-all duration-500 cursor-pointer bg-[linear-gradient(110deg,#8C6D3B,45%,#E4C590,55%,#8C6D3B)] bg-[length:200%_100%] hover:bg-[position:100%_0] border border-[#E4C590]/40 hover:scale-[1.01]"
+              className="group relative inline-flex items-center justify-center gap-3 w-full px-8 py-3 md:py-4 overflow-hidden rounded-full font-semibold tracking-widest text-xs uppercase text-white transition-all duration-500 cursor-pointer bg-[linear-gradient(110deg,#8C6D3B,45%,#E4C590,55%,#8C6D3B)] bg-[length:200%_100%] hover:bg-[position:100%_0] border border-[#E4C590]/40 hover:scale-[1.01]"
             >
               <span>Select Date & Time</span>
-              <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:translate-x-1 transition-all duration-300">
-                <ArrowRight className="w-4 h-4 text-white" />
+              <div className="w-6 h-6 md:w-8 md:h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:translate-x-1 transition-all duration-300">
+                <ArrowRight className="w-3 h-3 md:w-4 md:h-4 text-white" />
               </div>
             </button>
           </div>
@@ -519,26 +529,26 @@ export default function ReservationForm({ defaultOccasion }: ReservationFormProp
             </div>
 
             {/* Navigation Buttons */}
-            <div className="flex gap-4">
-              <button
-                type="button"
-                onClick={handlePrevStep}
-                className="flex-1 relative inline-flex items-center justify-center gap-3 px-6 py-4 rounded-full font-semibold tracking-widest text-xs uppercase text-white/80 bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 hover:border-[#D4AF37]/60 transition-all duration-300 group cursor-pointer hover:scale-[1.02]"
-              >
-                <div className="w-8 h-8 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center group-hover:-translate-x-1 transition-all duration-300">
-                  <ArrowLeft className="w-4 h-4 text-[#D4AF37]" />
-                </div>
-                Back
-              </button>
+            <div className="flex flex-col md:flex-row gap-3 md:gap-4">
               <button
                 type="button"
                 onClick={handleNextStep}
-                className="flex-1 group relative inline-flex items-center justify-between px-8 py-4 overflow-hidden rounded-full font-semibold tracking-widest text-xs uppercase text-white transition-all duration-500 cursor-pointer bg-[linear-gradient(110deg,#8C6D3B,45%,#E4C590,55%,#8C6D3B)] bg-[length:200%_100%] hover:bg-[position:100%_0] border border-[#E4C590]/40 hover:scale-[1.01]"
+                className="flex-1 group relative inline-flex items-center justify-center gap-3 px-8 py-3 md:py-4 overflow-hidden rounded-full font-semibold tracking-widest text-xs uppercase text-white transition-all duration-500 cursor-pointer bg-[linear-gradient(110deg,#8C6D3B,45%,#E4C590,55%,#8C6D3B)] bg-[length:200%_100%] hover:bg-[position:100%_0] border border-[#E4C590]/40 hover:scale-[1.01]"
               >
-                <span>Continue to Details</span>
-                <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:translate-x-1 transition-all duration-300">
-                  <ArrowRight className="w-4 h-4 text-white" />
+                <span>Continue</span>
+                <div className="w-6 h-6 md:w-8 md:h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:translate-x-1 transition-all duration-300">
+                  <ArrowRight className="w-3 h-3 md:w-4 md:h-4 text-white" />
                 </div>
+              </button>
+              <button
+                type="button"
+                onClick={handlePrevStep}
+                className="flex-1 relative inline-flex items-center justify-center gap-3 px-6 py-3 md:py-4 rounded-full font-semibold tracking-widest text-xs uppercase text-white/80 bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 hover:border-[#D4AF37]/60 transition-all duration-300 group cursor-pointer hover:scale-[1.02]"
+              >
+                <div className="w-6 h-6 md:w-8 md:h-8 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center group-hover:-translate-x-1 transition-all duration-300">
+                  <ArrowLeft className="w-3 h-3 md:w-4 md:h-4 text-[#D4AF37]" />
+                </div>
+                Back
               </button>
             </div>
           </div>
@@ -686,30 +696,44 @@ export default function ReservationForm({ defaultOccasion }: ReservationFormProp
             </div>
 
             {/* Navigation Buttons */}
-            <div className="flex gap-4">
+            <div className="flex flex-col md:flex-row gap-3 md:gap-4">
+              <button
+                type="submit"
+                className="flex-1 group relative inline-flex items-center justify-center gap-3 px-8 py-3 md:py-4 overflow-hidden rounded-full font-semibold tracking-widest text-xs uppercase text-white transition-all duration-500 cursor-pointer bg-[linear-gradient(110deg,#8C6D3B,45%,#E4C590,55%,#8C6D3B)] bg-[length:200%_100%] hover:bg-[position:100%_0] border border-[#E4C590]/40 hover:scale-[1.01]"
+              >
+                <span>Confirm Reservation</span>
+                <div className="w-6 h-6 md:w-8 md:h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:translate-x-1 transition-all duration-300">
+                  <Check className="w-3 h-3 md:w-4 md:h-4 text-white" />
+                </div>
+              </button>
               <button
                 type="button"
                 onClick={handlePrevStep}
-                className="flex-1 relative inline-flex items-center justify-center gap-3 px-6 py-4 rounded-full font-semibold tracking-widest text-xs uppercase text-white/80 bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 hover:border-[#D4AF37]/60 transition-all duration-300 group cursor-pointer hover:scale-[1.02]"
+                className="flex-1 relative inline-flex items-center justify-center gap-3 px-6 py-3 md:py-4 rounded-full font-semibold tracking-widest text-xs uppercase text-white/80 bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 hover:border-[#D4AF37]/60 transition-all duration-300 group cursor-pointer hover:scale-[1.02]"
               >
-                <div className="w-8 h-8 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center group-hover:-translate-x-1 transition-all duration-300">
-                  <ArrowLeft className="w-4 h-4 text-[#D4AF37]" />
+                <div className="w-6 h-6 md:w-8 md:h-8 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center group-hover:-translate-x-1 transition-all duration-300">
+                  <ArrowLeft className="w-3 h-3 md:w-4 md:h-4 text-[#D4AF37]" />
                 </div>
                 Back
-              </button>
-              <button
-                type="submit"
-                className="flex-1 group relative inline-flex items-center justify-between px-8 py-4 overflow-hidden rounded-full font-semibold tracking-widest text-xs uppercase text-white transition-all duration-500 cursor-pointer bg-[linear-gradient(110deg,#8C6D3B,45%,#E4C590,55%,#8C6D3B)] bg-[length:200%_100%] hover:bg-[position:100%_0] border border-[#E4C590]/40 hover:scale-[1.01]"
-              >
-                <span>Confirm Reservation</span>
-                <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:translate-x-1 transition-all duration-300">
-                  <Check className="w-4 h-4 text-white" />
-                </div>
               </button>
             </div>
           </div>
         )}
       </div>
+
+      {/* Success Modal */}
+      <SuccessModal
+        isOpen={showSuccessModal}
+        onClose={() => setShowSuccessModal(false)}
+        reservationData={{
+          date: dates[selectedDate]?.fullDate || "",
+          time: selectedTime || "",
+          guests: guestCount,
+          seating: selectedSeating || "",
+          mealType,
+          occasion: selectedOccasion === "other" ? customOccasion : selectedOccasion,
+        }}
+      />
     </form>
   );
 }
