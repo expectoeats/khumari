@@ -113,7 +113,7 @@ export default function ContactPage() {
           <div className="overflow-hidden rounded-sm border border-border">
             <iframe
               title="Khumari Terrace Bar & Lounge Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.764!2d77.37185!3d28.64443!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce5b9a25c29e5%3A0xf1c8f0dc43f2e98!2sEros%20Market%20Place%2C%20Niti%20Khand%20III%2C%20Indirapuram%2C%20Ghaziabad%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1693000000000!5m2!1sen!2sin"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.764!2d77.3752269!3d28.6468219!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce5b9a25c29e5%3A0xf1c8f0dc43f2e98!2sKhumari%2C%203rd%20Floor%2C%20J9WG%2BR23%20Eros%20Market%20Place%2C%20Niti%20Khand%203%2C%20Indirapuram%2C%20Ghaziabad%2C%20Uttar%20Pradesh%20201010!5e0!3m2!1sen!2sin!4v1693000000000!5m2!1sen!2sin"
               width="100%"
               height="420"
               style={{ border: 0, display: "block" }}

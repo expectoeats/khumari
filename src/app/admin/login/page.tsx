@@ -3,7 +3,7 @@
 import { useState, FormEvent } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, ArrowRight, Store, MapPin, Sparkles } from "lucide-react";
+import { Eye, EyeOff, ArrowRight, Store, MapPin } from "lucide-react";
 import AdminButton from "@/components/admin-ui/Button";
 import { AdminInput, AdminField } from "@/components/admin-ui/Input";
 import { SITE } from "@/lib/constants";

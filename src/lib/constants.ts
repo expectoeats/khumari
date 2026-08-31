@@ -8,9 +8,9 @@ export const SITE = {
   phone: "+91 85888 55457",
   whatsapp: "918588855457", // E.164 without + for wa.me links
   googleMapsUrl:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.7!2d77.3754!3d28.6448!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zKhumari+Terrace+Bar+%26+Lounge!5e0!3m2!1sen!2sin!4v1!5m2!1sen!2sin",
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.764!2d77.3752269!3d28.6468219!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce5b9a25c29e5%3A0xf1c8f0dc43f2e98!2sKhumari%2C%203rd%20Floor%2C%20J9WG%2BR23%20Eros%20Market%20Place%2C%20Niti%20Khand%203%2C%20Indirapuram%2C%20Ghaziabad%2C%20Uttar%20Pradesh%20201010!5e0!3m2!1sen!2sin!4v1693000000000!5m2!1sen!2sin",
   googleMapsLink:
-    "https://maps.app.goo.gl/khumari-terrace-bar-indirapuram",
+    "https://www.google.com/maps/search/Khumari+3rd+Floor+J9WG%2BR23+Eros+Market+Place+Niti+Khand+3+Indirapuram+Ghaziabad+Uttar+Pradesh+201010/@28.6468219,77.3752269,17z",
   email: "reservation@khumarilounge.in",
   website: "https://khumarilounge.in",
   swiggy: "https://www.swiggy.com/",   // update with actual restaurant link

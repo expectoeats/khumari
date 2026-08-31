@@ -12,12 +12,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="bg-background text-foreground antialiased">
-        <ThemeProvider
-          attribute="data-theme"
-          defaultTheme="dark"
-          enableSystem={false}
-          disableTransitionOnChange={false}
-        >
+        <ThemeProvider attribute="data-theme" defaultTheme="dark">
           <SiteShell>{children}</SiteShell>
         </ThemeProvider>
       </body>
